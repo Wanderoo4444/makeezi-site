@@ -88,6 +88,25 @@
 
   footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
 
+  /* contact popup */
+  dialog.contact{width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:26px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  dialog.contact::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+  dialog.contact h3{margin:0 0 4px;font-size:20px}
+  dialog.contact .cx{float:right;background:none;border:0;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:0 4px;margin:-6px -6px 0 0}
+  dialog.contact .cx:hover{color:var(--text)}
+  dialog.contact p.hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+  dialog.contact label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  dialog.contact input[type=text],dialog.contact input[type=email],dialog.contact textarea{width:100%;padding:10px 12px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;font:inherit;font-size:15px}
+  dialog.contact textarea{min-height:130px;resize:vertical}
+  dialog.contact input:focus,dialog.contact textarea:focus{outline:none;border-color:var(--blue)}
+  dialog.contact .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  dialog.contact .note{color:var(--muted);font-size:12px;margin:12px 0 0}
+  dialog.contact .actions{display:flex;gap:12px;align-items:center;margin-top:16px}
+  dialog.contact .status{font-size:14px;min-height:20px}
+  dialog.contact .status.ok{color:var(--green)}
+  dialog.contact .status.err{color:var(--red)}
+  dialog.contact button.btn[disabled]{opacity:.6;cursor:default}
+
   @media (max-width:760px){
     .grid{grid-template-columns:repeat(2,1fr)}
     .kits .grid{grid-template-columns:repeat(2,1fr)}
@@ -105,6 +124,7 @@
       <a href="#features">Features</a>
       <a href="#kits">3D-print kits</a>
       <a href="#download">Download</a>
+      <a href="contact.html" data-contact>Contact</a>
     </nav>
   </div>
 </header>
@@ -196,8 +216,60 @@
 </section>
 
 <footer>
-  © 2026 MakeEzi. All rights reserved. · <a href="https://www.youtube.com/@MakeEzi" target="_blank" rel="noopener">YouTube &amp; tutorials</a>
+  © 2026 MakeEzi. All rights reserved. · <a href="https://www.youtube.com/@MakeEzi" target="_blank" rel="noopener">YouTube &amp; tutorials</a> · <a href="contact.html" data-contact>Contact</a>
 </footer>
+
+<dialog class="contact" id="contact-dialog" aria-labelledby="contact-title">
+  <button type="button" class="cx" id="contact-close" aria-label="Close">&times;</button>
+  <h3 id="contact-title">Contact us</h3>
+  <p class="hint">Questions, bug reports or ideas: write to us here and we will reply by email.</p>
+  <form id="contact-form" novalidate>
+    <label for="cf-name">Your name</label>
+    <input type="text" id="cf-name" name="name" maxlength="80" autocomplete="name" required>
+    <label for="cf-email">Your email (so we can reply)</label>
+    <input type="email" id="cf-email" name="email" maxlength="120" autocomplete="email" required>
+    <label for="cf-msg">Message</label>
+    <textarea id="cf-msg" name="message" maxlength="3000" required></textarea>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="note">Your name, email and message are sent through the form service Web3Forms to us, and are used only to answer you. See the <a href="privacy.html">privacy policy</a>.</p>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="cf-send">Send message</button>
+      <span class="status" id="cf-status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  // The form is delivered by Web3Forms. This access key is public by design (it only lets a form post to us); our email address is never on this page.
+  var W3F_KEY = '52ab52ac-ddf4-4c96-b648-179ce5d59744';
+  var dlg = document.getElementById('contact-dialog'), form = document.getElementById('contact-form');
+  var st = document.getElementById('cf-status'), btn = document.getElementById('cf-send');
+  function say(t, c) { st.textContent = t; st.className = 'status' + (c ? ' ' + c : ''); }
+  function open(e) { if (e) e.preventDefault(); say(''); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); var f = document.getElementById('cf-name'); if (f) f.focus(); }
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.querySelectorAll('[data-contact]').forEach(function (a) { a.addEventListener('click', open); });
+  document.getElementById('contact-close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });             // a click on the dark backdrop closes it
+  if (location.hash === '#contact') open();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
+    if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please fill in your name, a valid email and a message.', 'err'); return; }
+    if (form.botcheck.checked) return;                                                        // a robot filled the hidden box
+    if (W3F_KEY.indexOf('PASTE') === 0) { say('The contact form is not switched on yet. Please try again later.', 'err'); return; }
+    btn.disabled = true; say('Sending...');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: W3F_KEY, subject: 'MakeEzi website contact', from_name: 'MakeEzi website', name: name, email: email, message: msg, botcheck: '' })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.success) { say('Thank you! Your message was sent. We will reply by email.', 'ok'); form.reset(); setTimeout(close, 3500); }
+      else say('Sorry, the message could not be sent. Please try again later.', 'err');
+    }).catch(function () { say('Sorry, the message could not be sent. Please check your connection and try again.', 'err'); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 
 </body>
 </html>
