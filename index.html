@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MakeEzi — Real-time 3D modelling for everyone</title>
-<meta name="description" content="MakeEzi is a desktop 3D modelling app: sketch, extrude, sculpt, generate real screws/bolts and parametric parts, add materials and render — all in real time. Completely free.">
+<title>MakeEzi — Free 3D modelling apps: MakeEzi and MakeEziClay</title>
+<meta name="description" content="MakeEzi makes free 3D modelling apps for Windows: MakeEzi for precise parts and 3D printing, and MakeEziClay for soft, playful clay-style modelling. No account, no subscription.">
+<meta property="og:title" content="MakeEzi — Free 3D modelling apps: MakeEzi and MakeEziClay">
+<meta property="og:description" content="MakeEzi makes free 3D modelling apps for Windows: MakeEzi for precise parts and 3D printing, and MakeEziClay for soft, playful clay-style modelling. No account, no subscription.">
+<meta property="og:image" content="https://makeezi.eu/makeeziclay-icon-512.png">
+<meta property="og:url" content="https://makeezi.eu/">
 <link rel="icon" href="icon.ico">
 <link rel="canonical" href="https://makeezi.eu/">
 <script>
@@ -29,7 +33,7 @@
   :root{
     --bg:#1a1a1e; --bg2:#222228; --panel:#26262c; --border:#34343c;
     --text:#e8e8ec; --muted:#9a9aa6;
-    --blue:#4a9eff; --green:#6fdc8c; --red:#ff7a7a; --purple:#c792ea; --yellow:#ffcb6b;
+    --blue:#4a9eff; --clay:#ff7a5c; --green:#6fdc8c; --red:#ff7a7a; --purple:#c792ea; --yellow:#ffcb6b;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -110,82 +114,131 @@
     .hero h1{font-size:30px}
     nav{display:none}
   }
+
+  nav a.on{opacity:1;color:var(--blue)}
+  .brand a{color:inherit;text-decoration:none}
+  .btn-clay{background:var(--clay);color:#2b0f08}
+  .btn-clay:hover{background:#ff9378}
+  .hero.hub{padding-bottom:20px}
+  .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;align-items:stretch}
+  .app{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .app.ezi{border-top:3px solid var(--blue)} .app.clay{border-top:3px solid var(--clay)}
+  .app .pic{display:block;background:#111;border-bottom:1px solid var(--border)}
+  .app .pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .app .body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+  .app .title{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .app .title img{width:52px;height:52px;border-radius:12px}
+  .app .title h3{margin:0;font-size:24px}
+  .app .tag{color:var(--muted);margin:0 0 14px;font-size:15px}
+  .app ul{margin:0 0 22px;padding-left:18px;color:var(--muted);font-size:14px}
+  .app ul li{margin-bottom:6px}
+  .app .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+  .two-video{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .two-video h3{margin:0 0 10px;font-size:17px;text-align:center}
+  .two-video .video-frame{margin:0}
+  .also{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+  .also img{width:72px;height:72px;border-radius:16px}
+  .also div{flex:1;min-width:240px}
+  .also h3{margin:0 0 4px;font-size:20px}
+  .also p{margin:0;color:var(--muted);font-size:14px}
+  .clayhero h1 span{color:var(--clay)}
+  .clay-dot{background:var(--clay)}
+  @media (max-width:760px){
+    .apps,.two-video{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">Make<span>Ezi</span></div>
+    <div class="brand"><a href="/">Make<span>Ezi</span></a></div>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#download">Download</a>
+      <a href="/" class="on">Home</a>
+      <a href="makeezi.html">MakeEzi</a>
+      <a href="clay.html">MakeEziClay</a>
       <a href="contact.html" data-contact>Contact</a>
     </nav>
   </div>
 </header>
 
-<section class="hero wrap">
-  <h1>Real-time 3D modelling,<br>made <span>easy</span>.</h1>
-  <p class="sub">Sketch, extrude, sculpt and generate parametric parts — with real screws, bolts and nuts for 3D printing — all in one desktop app. Completely free, no subscription.</p>
+<section class="hero hub wrap">
+  <h1>3D modelling,<br>made <span>easy</span>.</h1>
+  <p class="sub">Two free apps for Windows, one idea: get from a thought to a 3D model, fast. Build precise parts, or melt simple shapes together like soft clay. Pick the way you like to make things.</p>
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NNHCKK14TMH" target="_blank" rel="noopener">Download MakeEzi — Free</a>
-  </div>
-
-  <div class="video-frame">
-    <div class="ratio">
-      <iframe src="https://www.youtube.com/embed/xM5Pn3o6CRU" title="See what you can build in MakeEzi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-    </div>
-  </div>
-
-  <div class="shot">
-    <img src="screenshot.png" alt="MakeEzi editing a model, with the shape library, properties panel and real-time viewport" loading="lazy">
+    <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NNHCKK14TMH" target="_blank" rel="noopener">Get MakeEzi — Free</a>
+    <a class="btn btn-clay" href="https://apps.microsoft.com/detail/9P4TBHNFM5FL" target="_blank" rel="noopener">Get MakeEziClay — Free</a>
   </div>
 </section>
 
-<section id="features">
+<section id="apps" style="padding-top:20px">
   <div class="wrap">
-    <h2>Everything you need to go from idea to model</h2>
-    <p class="lead">A full modelling toolkit — create, reshape, cut, sculpt, finish — with instant feedback as you work.</p>
-    <div class="grid">
-      <div class="card"><div class="dot" style="background:var(--green)"></div><h3>Sketch, Revolve, Loft, Sweep</h3><p>Draw a 2D profile and extrude it, spin it around an axis, blend between shapes at different heights, or sweep a cross-section along a path — pipes, tubes and rails included.</p></div>
-      <div class="card"><div class="dot" style="background:var(--blue)"></div><h3>Pull — push/pull any face</h3><p>Click a flat face and drag it in or out live, with an optional chamfer on the new walls. Real topology editing, not a trick.</p></div>
-      <div class="card"><div class="dot" style="background:var(--blue)"></div><h3>Bend, Twist, Deform, Hollow</h3><p>Reshape a finished model non-destructively, then clean up and re-smooth the mesh with Remesh.</p></div>
-      <div class="card"><div class="dot" style="background:var(--red)"></div><h3>Combine &amp; Cut &amp; Join</h3><p>Union, subtract or intersect two models, cut holes and grooves, or split a model apart.</p></div>
-      <div class="card"><div class="dot" style="background:var(--purple)"></div><h3>Sculpt brushes</h3><p>Push, pull and smooth fine detail into dense meshes by hand — carve faces, seams and organic shapes.</p></div>
-      <div class="card"><div class="dot" style="background:var(--yellow)"></div><h3>Materials, Pictures &amp; Lighting</h3><p>Metals, plastics and patterns with roughness/metalness sliders; a built-in label maker and texture tools; lighting presets; render to a finished PNG (oil, watercolour, pencil, comic, outline).</p></div>
-      <div class="card"><div class="dot" style="background:var(--green)"></div><h3>Parametric generators</h3><p>Flanges, gears with a true involute profile, extruded profiles (hex, slot, L-bracket and more) with bevels — all driven by real dimensions.</p></div>
-      <div class="card"><div class="dot" style="background:var(--blue)"></div><h3>Knurl &amp; grip patterns</h3><p>Press diamond, straight, ring or spiral knurling into any flat or round surface.</p></div>
-      <div class="card"><div class="dot" style="background:var(--red)"></div><h3>Import, export &amp; share</h3><p>Import/export STL, OBJ and GLB. Save a whole project to reopen later, or share a model as a single self-contained web page — no install needed to view it.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="download" class="download">
-  <div class="wrap">
-    <h2>Completely free</h2>
-    <p class="lead">No subscription, no account, no license server. Every modelling tool, saving, exporting and rendering — all included.</p>
-    <div class="plans">
-      <div class="plan full">
-        <h3>MakeEzi</h3>
-        <div class="price">Free</div>
-        <div style="margin-top:-6px"><small>on the Microsoft Store</small></div>
-        <ul>
-          <li>Every modelling tool, unlocked</li>
-          <li>All ready-made examples &amp; shape library</li>
-          <li>Save &amp; reopen projects</li>
-          <li>Export STL / OBJ / GLB</li>
-          <li>Render finished pictures, share as a web page</li>
-          <li>Free updates</li>
-        </ul>
-        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NNHCKK14TMH" target="_blank" rel="noopener">Get it on Microsoft Store</a>
+    <div class="apps">
+      <div class="app ezi">
+        <a class="pic" href="makeezi.html"><img src="screenshot.png" alt="MakeEzi editing a model, with the shape library, properties panel and real-time viewport" loading="lazy"></a>
+        <div class="body">
+          <div class="title"><img src="makeezi-icon.png" alt="MakeEzi icon" width="52" height="52"><h3>MakeEzi</h3></div>
+          <p class="tag">Precise 3D modelling for parts, gadgets and 3D printing.</p>
+          <ul>
+            <li>Sketch, extrude, revolve, loft and sweep</li>
+            <li>Real screws, bolts, nuts and gears with true dimensions</li>
+            <li>Combine, cut, bend, twist and sculpt</li>
+            <li>Export STL, OBJ and GLB, render finished pictures</li>
+          </ul>
+          <div class="row">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NNHCKK14TMH" target="_blank" rel="noopener">Get it on Microsoft Store</a>
+            <a class="btn btn-ghost" href="makeezi.html">Learn more</a>
+          </div>
+        </div>
+      </div>
+      <div class="app clay">
+        <a class="pic" href="clay.html"><img src="clay-shot1.jpg" alt="MakeEziClay with a painted china teapot made from soft clay shapes" loading="lazy"></a>
+        <div class="body">
+          <div class="title"><img src="makeeziclay-icon.png" alt="MakeEziClay icon" width="52" height="52"><h3>MakeEziClay</h3></div>
+          <p class="tag">Soft, playful 3D modelling. Shapes melt together like clay.</p>
+          <ul>
+            <li>Drag in simple shapes and watch them melt into one smooth model</li>
+            <li>Sculpt, stamp and paint, with a clay, gold or pattern finish</li>
+            <li>Random items to start from: animals, people, toys and more</li>
+            <li>Check print, then save STL, 3MF and GLB. Works offline</li>
+          </ul>
+          <div class="row">
+            <a class="btn btn-clay" href="https://apps.microsoft.com/detail/9P4TBHNFM5FL" target="_blank" rel="noopener">Get it on Microsoft Store</a>
+            <a class="btn btn-ghost" href="clay.html">Learn more</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<section id="which">
+  <div class="wrap">
+    <h2>Which one is for me?</h2>
+    <p class="lead">Both are free, run on your own computer and need no account. You can use them side by side.</p>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><div class="dot" style="background:var(--blue)"></div><h3>Choose MakeEzi to make parts</h3><p>Brackets, enclosures, gears, hinges, anything with exact sizes. Draw a profile, pull it into shape, add real fasteners and print it.</p></div>
+      <div class="card"><div class="dot" style="background:var(--clay)"></div><h3>Choose MakeEziClay to make characters</h3><p>Creatures, toys, vases, teapots, anything soft and organic. Start from simple shapes, melt, sculpt and paint, no technical know-how needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="watch">
+  <div class="wrap">
+    <h2>See them in action</h2>
+    <p class="lead">Short, real-time videos. Dozens of tutorials for both apps are on our YouTube channel.</p>
+    <div class="two-video">
+      <div><h3>MakeEzi</h3><div class="video-frame"><div class="ratio"><iframe src="https://www.youtube.com/embed/xM5Pn3o6CRU" title="See what you can build in MakeEzi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div></div>
+      <div><h3>MakeEziClay</h3><div class="video-frame"><div class="ratio"><iframe src="https://www.youtube.com/embed/B96gldcJi4I" title="Make a china teapot in MakeEziClay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div></div>
+    </div>
+    <div class="cta-row" style="margin:30px 0 0">
+      <a class="btn btn-ghost" href="https://www.youtube.com/@MakeEzi/playlists" target="_blank" rel="noopener">All tutorials on YouTube</a>
+    </div>
+  </div>
+</section>
+
 <footer>
-  © 2026 MakeEzi. All rights reserved. · <a href="https://www.youtube.com/@MakeEzi" target="_blank" rel="noopener">YouTube &amp; tutorials</a> · <a href="contact.html" data-contact>Contact</a>
+  © 2026 MakeEzi. All rights reserved. · <a href="makeezi.html">MakeEzi</a> · <a href="clay.html">MakeEziClay</a> · <a href="https://www.youtube.com/@MakeEzi" target="_blank" rel="noopener">YouTube &amp; tutorials</a> · <a href="contact.html" data-contact>Contact</a> · <a href="privacy.html">Privacy</a>
 </footer>
 
 <dialog class="contact" id="contact-dialog" aria-labelledby="contact-title">
